@@ -1,0 +1,53 @@
+# ==========================================
+# mon-login - Premium Authentication System
+# Author: monarch
+# Support: Java 21+ & Spigot/Paper
+# ==========================================
+
+# Database Configurations
+# Supports "sqlite" and "mysql" with high-performance HikariCP connection pools
+database:
+  type: "sqlite" # Choose "sqlite" or "mysql"
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "minecraft"
+    username: "root"
+    password: ""
+
+# Security Settings
+security:
+  timeout-seconds: 60
+  min-password-length: 6
+
+# IP Limiter Settings
+ip-limiter:
+  max-accounts: 3
+
+# IP-Session Auto-Login (FastLogin-style)
+# Allows premium-like behavior on online-mode: false servers
+# If a registered player logs in, they won't need to re-login from the same IP for the duration
+session:
+  enabled: true
+  timeout-minutes: 10080 # Default: 7 Days
+
+# Messages configuration with full color code support (&)
+messages:
+  no-permission: "&cYou do not have permission to execute this command!"
+  register-usage: "&cUsage: /register <password> <password>"
+  login-usage: "&cUsage: /login <password>"
+  already-authenticated: "&cYou are already logged in!"
+  already-registered: "&cThis account is already registered. Please use /login <password>"
+  not-registered: "&cThis account is not registered. Please use /register <password> <password>"
+  passwords-dont-match: "&cThe passwords you entered do not match!"
+  password-too-short: "&cPassword is too short! It must be at least %min% characters."
+  ip-limit-reached: "&cYou have reached the maximum registration limit (3 accounts) for this IP!"
+  register-success: "&a&l✔ &aSuccessfully registered and logged in!"
+  login-success: "&a&l✔ &aSuccessfully logged in! Welcome back!"
+  incorrect-password: "&cIncorrect password! Please try again."
+  authenticate-first: "&c&l☠ &cYou must authenticate before doing that!"
+  login-timeout: "&cYou took too long to authenticate!"
+  actionbar-register-prompt: "&6&l▶ &ePlease type &a/register &7(password) (password) &eto play! &6&l◀"
+  actionbar-login-prompt: "&6&l▶ &ePlease type &b/login &7(password) &eto play! &6&l◀"
+  bedrock-auto-login: "&d&l⚡ &dBedrock client recognized. Automatically logged in!"
+  premium-auto-login: "&b&l⚡ &bSession matched. Automatically logged in!"

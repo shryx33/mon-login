@@ -1,0 +1,18 @@
+name: mon-login
+version: '${version}'
+main: com.monarch.monlogin.MonLogin
+api-version: '1.20'
+author: monarch
+description: High-performance, highly secure authentication plugin with connection pools.
+commands:
+  register:
+    description: Register an account.
+    usage: /register <password> <password>
+  login:
+    description: Login to your account.
+    usage: /login <password>
+  mlogin:
+    description: Administration commands for mon-login.
+    usage: /mlogin <subcommand>
+    permission: monlogin.admin
+softdepend: [Floodgate, ViaVersion, ViaBackwards]
